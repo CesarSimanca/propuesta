@@ -1,0 +1,1554 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+
+    font-family: Arial, sans-serif;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   PANTALLA PRINCIPAL
+   ========================================= */
+
+.inicio {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #ffd6e7,
+        #ffc1dc,
+        #f7b2d9
+    );
+}
+
+
+/* =========================================
+   TARJETA CENTRAL
+   ========================================= */
+
+.tarjeta {
+    position: relative;
+    z-index: 10;
+
+    width: 90%;
+    max-width: 500px;
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 2px solid rgba(255, 255, 255, 0.8);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 50px rgba(150, 40, 90, 0.20);
+
+    animation: aparecer 1s ease;
+}
+
+
+/* =========================================
+   EMOJI
+   ========================================= */
+
+.emoji-principal {
+    font-size: 70px;
+
+    margin-bottom: 15px;
+
+    animation: latido 2s infinite ease-in-out;
+}
+
+
+/* =========================================
+   TÍTULO
+   ========================================= */
+
+h1 {
+    color: #d63384;
+
+    font-size: 46px;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   TEXTOS
+   ========================================= */
+
+.subtitulo {
+    color: #6f3c58;
+
+    font-size: 20px;
+
+    line-height: 1.5;
+
+    margin-bottom: 15px;
+}
+
+.descripcion {
+    color: #8a526d;
+
+    font-size: 16px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   BOTÓN
+   ========================================= */
+
+#comenzarBtn {
+    border: none;
+
+    padding: 15px 40px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #ff4f9a,
+        #d63384
+    );
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(214, 51, 132, 0.35);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#comenzarBtn:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    box-shadow:
+        0 12px 28px rgba(214, 51, 132, 0.45);
+}
+
+#comenzarBtn:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================================
+   CORAZONES
+   ========================================= */
+
+.corazon {
+    position: absolute;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    opacity: 0.65;
+
+    animation: flotar 5s ease-in-out infinite;
+}
+
+
+/* Corazón 1 */
+
+.corazon-1 {
+    left: 10%;
+    top: 20%;
+
+    font-size: 45px;
+}
+
+
+/* Corazón 2 */
+
+.corazon-2 {
+    right: 12%;
+    top: 15%;
+
+    font-size: 35px;
+
+    animation-delay: 1s;
+}
+
+
+/* Corazón 3 */
+
+.corazon-3 {
+    left: 15%;
+    bottom: 15%;
+
+    font-size: 30px;
+
+    animation-delay: 2s;
+}
+
+
+/* Corazón 4 */
+
+.corazon-4 {
+    right: 15%;
+    bottom: 20%;
+
+    font-size: 50px;
+
+    animation-delay: 0.5s;
+}
+
+
+/* =========================================
+   ANIMACIÓN DE ENTRADA
+   ========================================= */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================
+   ANIMACIÓN DEL EMOJI
+   ========================================= */
+
+@keyframes latido {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+
+/* =========================================
+   ANIMACIÓN DE LOS CORAZONES
+   ========================================= */
+
+@keyframes flotar {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+        transform:
+            translateY(-25px)
+            rotate(8deg);
+    }
+
+    100% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+}
+
+
+/* =========================================
+   📱 CELULARES
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .inicio {
+        padding: 20px;
+    }
+
+    .tarjeta {
+        width: 100%;
+
+        padding: 35px 22px;
+
+        border-radius: 25px;
+    }
+
+    .emoji-principal {
+        font-size: 58px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .subtitulo {
+        font-size: 18px;
+    }
+
+    .descripcion {
+        font-size: 15px;
+    }
+
+    #comenzarBtn {
+        width: 85%;
+
+        padding: 15px 20px;
+
+        font-size: 17px;
+    }
+
+    .corazon-1 {
+        left: 4%;
+        top: 10%;
+
+        font-size: 30px;
+    }
+
+    .corazon-2 {
+        right: 5%;
+        top: 8%;
+
+        font-size: 25px;
+    }
+
+    .corazon-3 {
+        left: 5%;
+        bottom: 8%;
+
+        font-size: 25px;
+    }
+
+    .corazon-4 {
+        right: 5%;
+        bottom: 10%;
+
+        font-size: 35px;
+    }
+}
+
+
+/* =========================================
+   📱 PANTALLAS PEQUEÑAS
+   ========================================= */
+
+@media (max-height: 650px) {
+
+    .tarjeta {
+        padding: 25px 20px;
+    }
+
+    .emoji-principal {
+        font-size: 45px;
+
+        margin-bottom: 8px;
+    }
+
+    h1 {
+        font-size: 30px;
+
+        margin-bottom: 8px;
+    }
+
+    .subtitulo {
+        font-size: 16px;
+
+        margin-bottom: 8px;
+    }
+
+    .descripcion {
+        margin-bottom: 18px;
+    }
+}
+
+
+/* =========================================
+   PANTALLAS
+   ========================================= */
+
+.pantalla {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.pantalla-oculta {
+    display: none;
+}
+
+
+/* =========================================
+   SEGUNDA PANTALLA
+   ========================================= */
+
+h2 {
+    color: #d63384;
+
+    font-size: 34px;
+
+    margin-bottom: 15px;
+}
+
+.pregunta {
+    color: #6f3c58;
+
+    font-size: 19px;
+
+    line-height: 1.5;
+
+    margin: 25px 0 30px;
+}
+
+
+/* =========================================
+   BOTONES DE LA PREGUNTA
+   ========================================= */
+
+.botones-pregunta {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 20px;
+
+    position: relative;
+}
+
+
+/* BOTÓN SÍ */
+
+.btn-si,
+.btn-no {
+    border: none;
+
+    padding: 14px 30px;
+
+    border-radius: 50px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+
+.btn-si {
+    background: linear-gradient(
+        135deg,
+        #ff4f9a,
+        #d63384
+    );
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(214, 51, 132, 0.30);
+}
+
+
+.btn-si:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 10px 25px rgba(214, 51, 132, 0.40);
+}
+
+
+/* BOTÓN NO */
+
+.btn-no {
+    background: white;
+
+    color: #d63384;
+
+    border: 2px solid #ff9bc4;
+
+    box-shadow:
+        0 5px 15px rgba(214, 51, 132, 0.15);
+}
+
+
+.btn-no:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   ANIMACIONES DE CAMBIO
+   ========================================= */
+
+.salir {
+    animation: salirPantalla 0.5s ease forwards;
+}
+
+.entrar {
+    animation: entrarPantalla 0.6s ease forwards;
+}
+
+
+@keyframes salirPantalla {
+
+    from {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+
+        transform: scale(0.9);
+    }
+}
+
+
+@keyframes entrarPantalla {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.9) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* =========================================
+   CELULAR
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .pregunta {
+        font-size: 17px;
+    }
+
+    .botones-pregunta {
+        gap: 12px;
+    }
+
+    .btn-si,
+    .btn-no {
+        padding: 13px 25px;
+        font-size: 16px;
+    }
+}
+
+
+
+/* =========================================
+   BOTÓN NO - POSICIONAMIENTO
+   ========================================= */
+
+.pantalla-pregunta {
+    position: relative;
+}
+
+#noBtn {
+    position: relative;
+    transition:
+        left 0.25s ease,
+        top 0.25s ease,
+        transform 0.2s ease;
+}
+
+
+/* =========================================
+   BOTONES EN CELULAR
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .botones-pregunta {
+        min-height: 100px;
+    }
+
+    #noBtn {
+        touch-action: none;
+    }
+}
+
+
+/* =========================================
+   PANTALLA 3
+   ========================================= */
+
+#pantallaMensaje {
+    text-align: center;
+}
+
+#pantallaMensaje .emoji-principal {
+    animation: latido 1.5s infinite ease-in-out;
+}
+
+#continuarBtn {
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   PANTALLA DE LA CARTA
+   ========================================= */
+
+#pantallaCarta {
+    overflow: visible;
+}
+
+
+/* =========================================
+   CONTENEDOR
+   ========================================= */
+
+.carta-contenedor {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    margin: 20px 0 30px;
+
+    perspective: 1000px;
+}
+
+
+/* =========================================
+   CARTA
+   ========================================= */
+
+.carta {
+    position: relative;
+
+    width: 320px;
+    height: 220px;
+
+    cursor: pointer;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.8s ease;
+}
+
+
+/* =========================================
+   FRENTE DE LA CARTA
+   ========================================= */
+
+.carta-frente {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #ff7eb3,
+        #d63384
+    );
+
+    border-radius: 12px;
+
+    color: white;
+
+    box-shadow:
+        0 15px 35px rgba(150, 40, 90, 0.3);
+
+    z-index: 3;
+
+    transition:
+        transform 0.8s ease;
+
+    transform-origin: left center;
+}
+
+
+/* =========================================
+   CORAZÓN DE LA CARTA
+   ========================================= */
+
+.corazon-carta {
+    font-size: 55px;
+
+    margin-bottom: 10px;
+
+    animation: latido 1.5s infinite ease-in-out;
+}
+
+
+.carta-frente p {
+    font-size: 25px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+
+.carta-frente span {
+    font-size: 14px;
+
+    opacity: 0.9;
+}
+
+
+/* =========================================
+   INTERIOR
+   ========================================= */
+
+.carta-interior {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: #fff8fc;
+
+    border-radius: 12px;
+
+    color: #6f3c58;
+
+    box-shadow:
+        0 10px 30px rgba(150, 40, 90, 0.2);
+
+    z-index: 1;
+}
+
+
+.carta-interior h2 {
+    font-size: 25px;
+
+    margin-bottom: 12px;
+}
+
+
+.carta-interior p {
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   CARTA ABIERTA
+   ========================================= */
+
+.carta.abierta .carta-frente {
+    transform: rotateY(-180deg);
+}
+
+
+/* =========================================
+   BOTÓN SIGUIENTE
+   ========================================= */
+
+.boton-siguiente {
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   CELULAR
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .carta {
+        width: 280px;
+        height: 200px;
+    }
+
+    .corazon-carta {
+        font-size: 45px;
+    }
+
+    .carta-frente p {
+        font-size: 22px;
+    }
+
+    .carta-interior {
+        padding: 20px;
+    }
+
+    .carta-interior h2 {
+        font-size: 22px;
+    }
+
+    .carta-interior p {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   PANTALLA 5
+   ========================================= */
+
+#pantallaDecir h2 {
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+#pantallaDecir .emoji-principal {
+    font-size: 65px;
+}
+
+#propuestaBtn {
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+
+    #pantallaDecir h2 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* =========================================
+   PANTALLA DE LA PROPUESTA
+   ========================================= */
+
+.propuesta-texto {
+    font-size: 24px;
+
+    line-height: 1.6;
+
+    color: #6f3c58;
+
+    margin: 25px 0 35px;
+}
+
+
+.botones-propuesta {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+#aceptarBtn,
+#rechazarBtn {
+    min-width: 120px;
+}
+
+
+/* =========================================
+   CELULAR
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .propuesta-texto {
+        font-size: 20px;
+    }
+
+    .botones-propuesta {
+        gap: 12px;
+    }
+
+    #aceptarBtn,
+    #rechazarBtn {
+        min-width: 105px;
+    }
+}
+
+
+/* =========================================
+   PANTALLA 7 - FINAL 💗
+   ========================================= */
+
+#pantallaFinal {
+    position: relative;
+    overflow: hidden;
+}
+
+
+#pantallaFinal h2 {
+    font-size: 30px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 2;
+}
+
+
+.mensaje-final {
+    position: relative;
+    z-index: 2;
+
+    font-size: 20px;
+    line-height: 1.6;
+
+    margin: 25px 0 15px;
+}
+
+
+#pantallaFinal .subtitulo {
+    position: relative;
+    z-index: 2;
+}
+
+
+#finalBtn {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================
+   CORAZONES DE CELEBRACIÓN
+   ========================================= */
+
+.corazones-final {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+
+.corazones-final span {
+    position: absolute;
+
+    bottom: -60px;
+
+    font-size: 28px;
+
+    animation: subirCorazon 5s linear infinite;
+}
+
+
+.corazones-final span:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+
+.corazones-final span:nth-child(2) {
+    left: 18%;
+    animation-delay: 1s;
+}
+
+
+.corazones-final span:nth-child(3) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+
+.corazones-final span:nth-child(4) {
+    left: 45%;
+    animation-delay: 0.5s;
+}
+
+
+.corazones-final span:nth-child(5) {
+    left: 58%;
+    animation-delay: 1.5s;
+}
+
+
+.corazones-final span:nth-child(6) {
+    left: 70%;
+    animation-delay: 2.5s;
+}
+
+
+.corazones-final span:nth-child(7) {
+    left: 82%;
+    animation-delay: 1s;
+}
+
+
+.corazones-final span:nth-child(8) {
+    left: 94%;
+    animation-delay: 3s;
+}
+
+
+/* =========================================
+   ANIMACIÓN
+   ========================================= */
+
+@keyframes subirCorazon {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-550px)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   CELULAR
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    #pantallaFinal h2 {
+        font-size: 25px;
+    }
+
+    .mensaje-final {
+        font-size: 17px;
+    }
+
+    .corazones-final span {
+        font-size: 23px;
+    }
+
+}
+
+
+/* =========================================
+   BOTÓN PARA ABRIR EL VIDEO 🎵
+   ========================================= */
+
+.enlace-video {
+    display: inline-block;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+
+/* Evita que el enlace cambie de color */
+
+.enlace-video:visited {
+    color: inherit;
+}
+
+
+/* =========================================
+   CELULAR
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .enlace-video {
+        display: inline-block;
+    }
+
+}
+
+
+/* =========================================
+   PANTALLA 8 - CARTA MUSICAL 💌🎵
+   ========================================= */
+
+#pantallaVideo {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CARTA MUSICAL
+   ========================================= */
+
+.carta-musical {
+    position: relative;
+
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    padding: 32px 30px;
+
+    box-sizing: border-box;
+
+    background: #fff8fb;
+
+    border: 3px solid #f2b6ca;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.15),
+        0 0 25px rgba(255, 130, 170, 0.18);
+
+    text-align: center;
+
+    animation: aparecerCartaMusical 0.8s ease;
+}
+
+
+/* =========================================
+   CORAZÓN DECORATIVO
+   ========================================= */
+
+.decoracion-carta {
+    font-size: 42px;
+
+    margin-bottom: 5px;
+
+    animation: latidoCarta 1.5s infinite;
+}
+
+
+/* =========================================
+   TÍTULO
+   ========================================= */
+
+.carta-musical h2 {
+    margin: 5px 0 12px;
+
+    color: #c84f7a;
+
+    font-size: 28px;
+}
+
+
+/* =========================================
+   TEXTO
+   ========================================= */
+
+.texto-musical {
+    margin: 0 auto 22px;
+
+    color: #70485a;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   MARCO DEL VIDEO
+   ========================================= */
+
+.marco-video {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 680px;
+
+    margin: 0 auto;
+
+    padding: 8px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 3px solid #e8a3b9;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================
+   VIDEO
+   ========================================= */
+
+.marco-video video {
+    display: block;
+
+    width: 100%;
+
+    max-height: 430px;
+
+    border-radius: 13px;
+
+    background: #000000;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   FRASE DEBAJO DEL VIDEO
+   ========================================= */
+
+.frase-musical {
+    margin: 20px 0 10px;
+
+    color: #c84f7a;
+
+    font-size: 17px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   CORAZONES
+   ========================================= */
+
+.corazones-musicales {
+    margin-top: 8px;
+
+    font-size: 22px;
+
+    letter-spacing: 8px;
+
+    animation: aparecerCorazones 1.5s ease;
+}
+
+
+/* =========================================
+   ANIMACIÓN DE ENTRADA
+   ========================================= */
+
+@keyframes aparecerCartaMusical {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =========================================
+   ANIMACIÓN DEL CORAZÓN
+   ========================================= */
+
+@keyframes latidoCarta {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================
+   ANIMACIÓN CORAZONES
+   ========================================= */
+
+@keyframes aparecerCorazones {
+
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   CELULARES 📱
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .carta-musical {
+
+        width: calc(100% - 10px);
+
+        padding: 24px 16px;
+
+        border-radius: 20px;
+
+    }
+
+
+    .decoracion-carta {
+
+        font-size: 34px;
+
+    }
+
+
+    .carta-musical h2 {
+
+        font-size: 23px;
+
+    }
+
+
+    .texto-musical {
+
+        font-size: 14px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .marco-video {
+
+        padding: 5px;
+
+        border-radius: 15px;
+
+    }
+
+
+    .marco-video video {
+
+        border-radius: 10px;
+
+        max-height: 350px;
+
+    }
+
+
+    .frase-musical {
+
+        font-size: 15px;
+
+    }
+
+
+    .corazones-musicales {
+
+        font-size: 18px;
+
+        letter-spacing: 4px;
+
+    }
+
+}
+
+
+/* =========================================
+   CELULARES PEQUEÑOS
+   ========================================= */
+
+@media (max-width: 400px) {
+
+    .carta-musical {
+
+        padding: 20px 12px;
+
+    }
+
+
+    .carta-musical h2 {
+
+        font-size: 21px;
+
+    }
+
+
+    .marco-video video {
+
+        max-height: 280px;
+
+    }
+
+}
+
+/* =========================================
+   PANTALLA DE AGRADECIMIENTO 💗
+   ========================================= */
+
+#pantallaNo {
+    text-align: center;
+}
+
+
+/* Corazón principal */
+
+#pantallaNo .emoji-principal {
+    animation: latidoNo 1.8s infinite;
+}
+
+
+/* Título */
+
+#pantallaNo h2 {
+    color: #c84f7a;
+
+    margin-bottom: 18px;
+}
+
+
+/* Texto */
+
+#pantallaNo .pregunta {
+    line-height: 1.7;
+
+    color: #70485a;
+
+    max-width: 550px;
+
+    margin: 0 auto 20px;
+}
+
+
+/* Texto final */
+
+#pantallaNo .subtitulo {
+    color: #c84f7a;
+
+    margin-bottom: 25px;
+}
+
+
+/* Animación del corazón */
+
+@keyframes latidoNo {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================
+   CELULAR 📱
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    #pantallaNo h2 {
+        font-size: 24px;
+    }
+
+    #pantallaNo .pregunta {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+}
